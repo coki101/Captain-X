@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta name="description" content="Who is Captain X? Watch the teaser, follow the countdown, and cast your vote on the mystery behind the mask. An unofficial fan project.">
+  <title>Who Is Captain X? | The Mask Comes Off</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/assets/horizon.webp">
+  <link rel="preload" as="image" href="/assets/captain.webp">
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a href="#theories" class="skip">Skip to theories</a>
+  <div class="mast" id="home">
+    <div class="landscape" aria-hidden="true"></div>
+    <header class="header">
+      <div class="nav-inner">
+        <a href="#home" class="brand" aria-label="Captain X home"><img src="/assets/mark.svg" alt=""><b>Captain X</b></a>
+        <span class="fan-tag">Unofficial Fan Project</span>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i><i></i></button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="#home" aria-current="page">Home</a><button data-action="mystery">The Mystery</button><a href="#timeline">Timeline</a><a href="#theories">Theories</a>
+        </nav>
+      </div>
+    </header>
+    <img class="captain" src="/assets/captain.webp" alt="" fetchpriority="high">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><img src="/assets/headline.svg" alt="Who is Captain X?"></h1>
+        <p class="tagline">The mask comes off <span>—</span> <time datetime="2026-12-05T19:00:00Z">December 05, 2026</time></p>
+      </div>
+      <div class="hero-controls">
+        <div class="clock-wrap">
+          <svg class="clock-frame" viewBox="0 0 510 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="rim"><stop stop-color="#966422"/><stop offset=".19" stop-color="#ffe4a1"/><stop offset=".49" stop-color="#c88a34"/><stop offset=".56" stop-color="#fff0c3"/><stop offset="1" stop-color="#a8752c"/></linearGradient></defs>
+            <path d="M24 7H163l6-4h164l6 4h148l21 22v45l-21 22H24L3 75V29z" fill="#0a0b0c" fill-opacity=".87" stroke="url(#rim)" stroke-width="1.5"/>
+            <path d="M25 11h139l6-4h162l6 4h147l18 20v42l-18 19H25L8 73V31z" fill="none" stroke="#b58741" stroke-opacity=".53" stroke-width=".65"/>
+          </svg>
+          <div class="clock" role="timer" aria-live="off" aria-label="Countdown to December 5 at 19:00 UTC">
+            <span class="clock-label">The reveal in</span>
+            <div class="digits"><div><b id="days">00</b><small>Days</small></div><div><b id="hours">00</b><small>Hours</small></div><div><b id="minutes">00</b><small>Minutes</small></div><div><b id="seconds">00</b><small>Seconds</small></div></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="https://www.youtube.com/watch?v=jQmafpcpJ48" target="_blank" rel="noopener noreferrer" class="button gold" id="teaser"><svg aria-hidden="true"><use href="/assets/icons.svg#play"/></svg>View official teaser</a>
+          <button class="button dark" data-action="compose"><svg aria-hidden="true"><use href="/assets/icons.svg#chat"/></svg>Share your theory</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <main class="shell" aria-label="Captain X community">
+    <section id="theories" aria-labelledby="theory-heading">
+      <div class="section-head theory-heading"><h2 id="theory-heading"><i class="flare"></i>Popular community theories</h2><i class="rule"></i><span class="vote-hint"><svg><use href="/assets/icons.svg#people"/></svg>Vote on the theory you <strong>believe in most</strong></span></div>
+      <div id="cards" class="cards"></div>
+      <noscript>Enable JavaScript to view theories and cast your vote.</noscript>
+    </section>
+    <div class="lower">
+      <section class="timeline" id="timeline" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading"><svg><use href="/assets/icons.svg#calendar"/></svg>The road to the reveal</h2>
+        <ol class="milestones" id="milestones"></ol>
+      </section>
+      <section class="community" id="community" aria-labelledby="community-heading">
+        <div class="section-head"><h2 id="community-heading"><svg><use href="/assets/icons.svg#chat"/></svg>Community speculation</h2><a class="conversation" href="https://x.com/hashtag/WhoIsCaptainX" target="_blank" rel="noopener noreferrer"><span>Join the conversation</span> #WhoIsCaptainX</a></div>
+        <ul class="feed" id="feed"></ul>
+      </section>
+    </div>
+  </main>
+  <footer><div class="footer-inner">
+    <div class="footer-brand"><a href="#home" class="brand" aria-label="Captain X home"><img src="/assets/mark.svg" alt=""><b>Captain X</b></a><span>Unofficial fan project</span></div>
+    <p class="disclaimer"><svg><use href="/assets/icons.svg#info"/></svg><span>This is an unofficial fan project with no affiliation to Epic Games or Fortnite®. <br>Created by fans, for the community — <em>Who is Captain X?</em></span></p>
+    <button class="share" data-action="share"><svg><use href="/assets/icons.svg#share"/></svg>Share this project</button>
+  </div></footer>
+  <dialog id="panel" aria-labelledby="dialog-title"><div class="panel-content"><button class="close" aria-label="Close dialog">×</button><div id="panel-body"></div></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

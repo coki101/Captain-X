@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 143" role="img" aria-label="Who is Captain X?">
+ <defs>
+  <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f2f3f2"/><stop offset="1" stop-color="#a7abb0"/></linearGradient>
+  <linearGradient id="gold" x2=".08" y2="1"><stop stop-color="#fff1c5"/><stop offset=".32" stop-color="#ffda8c"/><stop offset=".65" stop-color="#f7be58"/><stop offset="1" stop-color="#b07a30"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path id="W" d="M0 0h17l4 33L34 0h14l5 33L66 0h17L61 51H45l-5-30-13 30H9z"/>
+  <path id="H" d="M0 0h16v18h23V0h16v51H39V32H16v19H0z"/>
+  <path id="O" fill-rule="evenodd" d="M11 0h37q9 0 9 9v32q0 10-10 10H9q-9 0-9-9V11Q0 0 11 0Zm8 13q-3 0-3 4v17q0 4 3 4h19q3 0 3-4V17q0-4-3-4Z"/>
+  <path id="I" d="M0 0h16v51H0z"/>
+  <path id="S" d="M12 0h41q6 0 6 7v6H19q-3 0-3 3t3 3h28q10 0 10 9v12q0 11-11 11H1V38h37q4 0 4-4 0-3-4-3H11Q0 31 0 21V11Q0 0 12 0Z"/>
+  <path id="C" d="M13 0h35q10 0 10 10v6H41q0-3-4-3H20q-4 0-4 5v16q0 4 4 4h17q4 0 4-4h17v6q0 11-12 11H11Q0 51 0 40V12Q0 0 13 0Z"/>
+  <path id="A" fill-rule="evenodd" d="M23 0h22l22 51H50l-4-10H20l-5 10H-2Zm3 29h15l-7-17Z"/>
+  <path id="P" fill-rule="evenodd" d="M0 0h44q13 0 13 12v11q0 12-13 12H16v16H0Zm16 12v11h21q4 0 4-4v-3q0-4-4-4Z"/>
+  <path id="T" d="M0 0h58v13H37v38H21V13H0Z"/>
+  <path id="N" d="M0 0h18l23 30V0h15v51H38L15 22v29H0Z"/>
+  <path id="query" d="M10 0h28q10 0 10 10v6q0 6-7 10L29 33l-1 4H14l1-8q1-4 6-8l10-6q2-3-2-3h-9q-4 0-4 4H1q0-16 9-16Zm3 41h16v10H13Z"/>
+  <g id="upper" transform="translate(15 7) skewX(-13)"><use href="#W"/><use href="#H" x="87"/><use href="#O" x="148"/><use href="#I" x="225"/><use href="#S" x="249"/></g>
+  <g id="lower" transform="translate(17 69) skewX(-13)"><use href="#C"/><use href="#A" x="63"/><use href="#P" x="133"/><use href="#T" x="196"/><use href="#A" x="251"/><use href="#I" x="321"/><use href="#N" x="344"/><use href="#query" x="515"/></g>
+  <path id="brush" d="m421 136 29-37-15 12 23-29-26-37 13 10-10-18 33 34 16-12-4 6 51-41-32 36 30-23-48 49 23 31-12-8 16 24-38-35-33 28 9-13zm5-2 26-26-13 18zm12-96 26 30-17-15zm62 13 27-20-18 17z"/>
+  <mask id="type"><g fill="white"><use href="#upper"/><use href="#lower"/><use href="#brush"/></g></mask>
+ </defs>
+ <g stroke="#ffeec4" stroke-opacity=".36" stroke-width=".7"><use href="#upper" fill="url(#silver)"/><use href="#lower" fill="url(#gold)"/><use href="#brush" fill="url(#gold)"/></g>
+ <rect width="100%" height="100%" filter="url(#grain)" opacity=".13" mask="url(#type)"/>
+</svg>
