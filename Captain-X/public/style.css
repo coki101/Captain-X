@@ -1578,3 +1578,75 @@ body:has(dialog[open]) {
   }
 }
 
+
+
+/* Token contract: anchored over the lower-right hero artwork on desktop. */
+.token-ca {
+  position: absolute;
+  z-index: 3;
+  left: 52.5%;
+  right: 8%;
+  bottom: clamp(8px,.7vw,15px);
+  max-width: 620px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px,.65vw,12px);
+  padding: 7px 10px;
+  border: 1px solid #c79b55;
+  border-radius: 7px;
+  background: linear-gradient(160deg,#161619f5,#08090bf5);
+  box-shadow: 0 0 12px #d79a3833, inset 0 0 7px #d9aa3d22;
+}
+.token-ca-label {
+  flex: none;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+.token-ca-address {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #fff3dc;
+  font: 600 clamp(12px,.9vw,16px)/1.35 Consolas,"Courier New",monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.token-ca-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 8px;
+  color: var(--gold-light);
+  border: 1px solid #98743f;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.token-ca-copy:hover:not(:disabled) {
+  background: #d8aa3430;
+}
+.token-ca-copy:disabled {
+  opacity: .45;
+  cursor: default;
+}
+@media (max-width:1199px) {
+  .token-ca-copy span { display: none; }
+}
+@media (max-width:900px) {
+  .token-ca {
+    position: relative;
+    inset: auto;
+    margin: 0 var(--edge) 14px;
+    max-width: none;
+    z-index: 3;
+    padding: 8px 10px;
+  }
+  .token-ca-address { font-size: 13px; }
+  .token-ca-copy { min-height: 36px; }
+}

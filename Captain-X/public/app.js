@@ -1,4 +1,5 @@
 import { revealAt, eventUrl, theories, milestones, prompts } from './content.js';
+import { tokenAddress } from './config.js';
 
 const find = (selector) => document.querySelector(selector);
 const icon = (name) => `<svg aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
@@ -18,6 +19,47 @@ function notify(text) {
   clearTimeout(noticeTimeout);
   find('#notice').textContent = text;
   noticeTimeout = setTimeout(() => { find('#notice').textContent = ''; }, 4200);
+}
+
+// Display the entire configured mint, with a selectable fallback if copying fails.
+function initTokenAddress() {
+  const field = find('#token-address');
+  const copy = find('#copy-token-address');
+  if (!field || !copy) return;
+  const address = typeof tokenAddress === 'string' ? tokenAddress.trim() : '';
+  if (!address) return;
+  // A Solana public key must be base58 and decode to exactly 32 bytes.
+  const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let valid = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address);
+  if (valid) {
+    let value = 0n;
+    for (const char of address) value = value * 58n + BigInt(alphabet.indexOf(char));
+    const leadingZeros = /^1*/.exec(address)[0].length;
+    const bytes = value === 0n ? 0 : Math.ceil(value.toString(16).length / 2);
+    valid = leadingZeros + bytes === 32;
+  }
+  if (!valid) {
+    field.textContent = 'Contract address unavailable';
+    return;
+  }
+  field.textContent = address;
+  copy.disabled = false;
+  copy.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(address);
+      notify('Contract address copied.');
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      notify('Select and copy the contract address.');
+    }
+  });
 }
 
 function tick() {
@@ -183,7 +225,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && find('#navigation').classList.contains('open')) { setMenu(false); find('.menu-toggle').focus(); }
 });
 window.addEventListener('hashchange', selectNav);
-renderCards(); renderTimeline(); renderFeed(); selectNav(); tick(); setInterval(tick, 1000);
+initTokenAddress(); renderCards(); renderTimeline(); renderFeed(); selectNav(); tick(); setInterval(tick, 1000);
 const initialLoad = request().then(update).catch(() => notify('The community board is offline. Tap a theory to reconnect.'));
 // Refresh idle boards. A late background response must never replace a newer vote or post.
 let refreshInFlight = false;
